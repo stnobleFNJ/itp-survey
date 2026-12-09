@@ -6,7 +6,7 @@
 - 설문: https://fnjdev.cafe24.com/itp/
 - 관리자: https://fnjdev.cafe24.com/itp/admin/ (최고 관리자 `fnj`)
 - 서버 `/_itp/` 는 예전 정적 설문(저장 안 됨) 백업. 건드리지 않음.
-- 시험 서버: https://fnjdev.cafe24.com/itp-dev/ (`public/` 전체 사본). 서버의 `itp-dev/inc/config.local.php` 로 테이블 접두어 `itpstg_` 사용 → 운영 `itp_` 와 분리. `itpstg_` 는 2026-11-23 운영 데이터 복사본(이후 운영 응답은 반영 안 됨), 관리자 계정도 운영과 같음. 시험 후 이상 없으면 같은 파일을 `/itp/` 에 올림(이때 `config.local.php` 는 올리지 말 것).
+- 시험 서버: https://fnjdev.cafe24.com/itp-dev/ (`public/` 전체 사본). 서버의 `itp-dev/inc/config.local.php` 로 테이블 접두어 `itpstg_` 사용 → 운영 `itp_` 와 분리. `itpstg_` 는 2026-12-09 운영 데이터 복사본(이후 운영 응답은 반영 안 됨), 관리자 계정도 운영과 같음. 시험 후 이상 없으면 같은 파일을 `/itp/` 에 올림(이때 `config.local.php` 는 올리지 말 것).
 
 ## 배포
 - `public/` 안의 내용 = 서버 `/itp/` 폴더. FTP 로 바뀐 파일만 올림 (`curl -T 파일 ftp://fnjdev.cafe24.com/itp/경로`).
@@ -24,6 +24,7 @@
 - 계정에 DB 생성 권한이 없어 `ITP_survey` 대신 `fnjdev` DB 사용, 테이블 접두어 `itp_`.
   - `itp_survey_response` (응답, status: progress / out / complete), `itp_admin` (관리자)
 - 사무실 IP 에서는 `fnjdev.cafe24.com` 으로 원격 접속 가능 (로컬 시험도 실서버 DB 를 씀).
+- 2026-12-09 `data/통계샘플데이터_일반재직자_최종2_20261209.xlsx` 76건(임의 생성 포함 통계 시험 데이터, 일반 재직자·제출 완료)을 `itp_`·`itpstg_` 둘 다 id 338~413 으로 넣음. submission_id 는 엑셀의 UUID(`test-` 아님) → 지울 때는 이 id 범위/UUID 로.
 - **실제 응답이 들어와 있음.** 시험 데이터는 `submission_id` 를 `test-` 로 시작하게 넣고, 지울 때도 `LIKE 'test-%'` 로만 지울 것. TRUNCATE 금지.
 
 ## 설문

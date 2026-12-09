@@ -96,8 +96,6 @@ admin_header('응답 #' . $r['id'], 'results', $popup);
     <div><dt>제출 일시</dt><dd><?= h($r['completed_at']) ?: '-' ?></dd></div>
     <div><dt>최종 저장</dt><dd><?= h($r['updated_at']) ?> <small class="muted">(저장 <?= (int)$r['save_count'] ?>회)</small></dd></div>
     <div><dt>소요 시간</dt><dd><?= h(dur($r['started_at'], $r['completed_at'] ? $r['completed_at'] : $r['updated_at'])) ?: '-' ?></dd></div>
-    <div><dt>IP</dt><dd class="mono"><?= h($r['ip']) ?><?= $r['last_ip'] !== $r['ip'] ? ' → ' . h($r['last_ip']) . ' <small class="muted">(마지막 저장)</small>' : '' ?></dd></div>
-    <?php if ($r['forwarded_for'] !== ''): ?><div><dt>X-Forwarded-For</dt><dd class="mono"><?= h($r['forwarded_for']) ?></dd></div><?php endif; ?>
     <div class="wide"><dt>브라우저</dt><dd class="small"><?= h($r['user_agent']) ?: '-' ?></dd></div>
     <div class="wide"><dt>참조 주소</dt><dd class="small"><?= h($r['referer']) ?: '-' ?></dd></div>
     <div class="wide"><dt>응답 고유번호</dt><dd class="mono small"><?= h($r['submission_id']) ?> · 설문 버전 <?= h($r['survey_version']) ?></dd></div>

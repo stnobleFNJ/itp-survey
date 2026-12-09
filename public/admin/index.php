@@ -47,7 +47,7 @@ $total = (int)q1("SELECT COUNT(*) AS n FROM $tbl $where", $params)['n'];
 $pages = max(1, (int)ceil($total / $per));
 $page = min($page, $pages);
 $rows = q("SELECT id, submission_id, status, channel, respondent_type, consent, company, name, phone, industry, current_q,
-                  answered_count, route_count, ip, started_at, updated_at, completed_at, deleted_at, deleted_by
+                  answered_count, route_count, started_at, updated_at, completed_at, deleted_at, deleted_by
            FROM $tbl $where $order LIMIT " . (($page - 1) * $per) . ", $per", $params);
 
 // 상단 요약 (검색 조건과 관계없이 전체 기준)
@@ -82,6 +82,12 @@ function sort_th($key, $label, $f, $per) {
 
 function fmt_dt($s) {
     return $s ? date('Y-m-d H:i', strtotime($s)) : '';
+}
+/** 목록 칸용: 날짜와 시각을 두 줄로 (표 폭 줄이기) */
+function dt_cell($s) {
+    if (!$s) return '';
+    $t = strtotime($s);
+    return '<span class="dt">' . date('Y-m-d', $t) . '<small>' . date('H:i', $t) . '</small></span>';
 }
 
 admin_header('설문조사 결과', 'results');
@@ -154,7 +160,7 @@ admin_header('설문조사 결과', 'results');
         <input type="date" name="to" value="<?= h($f['to']) ?>" aria-label="끝 날짜">
       </div></div>
     <label class="fld fld-kw"><span>검색어</span>
-      <input type="search" name="kw" value="<?= h($f['kw']) ?>" placeholder="기업명·성명·연락처·이메일·IP"></label>
+      <input type="search" name="kw" value="<?= h($f['kw']) ?>" placeholder="기업명·성명·연락처·이메일"></label>
     <label class="fld"><span>정렬</span>
       <div class="date-row">
         <select name="sort">
@@ -214,14 +220,13 @@ admin_header('설문조사 결과', 'results');
     <th>연락처</th>
     <?= sort_th('industry', '분야', $f, $per) ?>
     <?= sort_th('progress', '진행', $f, $per) ?>
-    <?= sort_th('ip', 'IP', $f, $per) ?>
     <?= sort_th('started', '시작', $f, $per) ?>
     <?= sort_th('completed', '제출', $f, $per) ?>
     <?= sort_th('updated', '최종 저장', $f, $per) ?>
   </tr></thead>
   <tbody>
   <?php if (!$rows): ?>
-    <tr><td colspan="14" class="empty">조건에 맞는 응답이 없습니다.</td></tr>
+    <tr><td colspan="13" class="empty">조건에 맞는 응답이 없습니다.</td></tr>
   <?php endif; ?>
   <?php foreach ($rows as $r):
       $url = 'view.php?id=' . (int)$r['id'] . '&back=' . rawurlencode(result_url('index.php', $fq, array('page' => $page > 1 ? $page : '')));
@@ -238,10 +243,9 @@ admin_header('설문조사 결과', 'results');
       <td class="w-ind"><?= $r['industry'] !== null ? h(g($industries, (int)$r['industry'], $r['industry'])) : '' ?></td>
       <td class="nowrap" title="<?= (int)$r['answered_count'] ?> / <?= (int)$r['route_count'] ?> 문항<?= $r['status'] !== 'complete' && $r['current_q'] !== '' ? ' · 마지막 문항 ' . h($r['current_q']) : '' ?>">
         <span class="bar"><i style="width:<?= $pct ?>%"></i></span> <?= $pct ?>%</td>
-      <td class="mono"><?= h($r['ip']) ?></td>
-      <td class="nowrap"><?= h(fmt_dt($r['started_at'])) ?></td>
-      <td class="nowrap"><?= h(fmt_dt($r['completed_at'])) ?></td>
-      <td class="nowrap"><?= h(fmt_dt($r['updated_at'])) ?></td>
+      <td class="nowrap"><?= dt_cell($r['started_at']) ?></td>
+      <td class="nowrap"><?= dt_cell($r['completed_at']) ?></td>
+      <td class="nowrap"><?= dt_cell($r['updated_at']) ?></td>
     </tr>
   <?php endforeach; ?>
   </tbody>

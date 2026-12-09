@@ -14,7 +14,6 @@ function result_sorts() {
         'company'   => array('기업명', "NULLIF(company, '')"),
         'name'      => array('성명', "NULLIF(name, '')"),
         'progress'  => array('진행률', "IF(status = 'complete', 1, LEAST(answered_count / GREATEST(route_count, 1), 0.99))"),
-        'ip'        => array('IP', 'ip'),
         'id'        => array('번호', 'id'),
     );
 }
@@ -103,8 +102,8 @@ function result_sql($f) {
     }
     if ($f['kw'] !== '') {
         $like = '%' . addcslashes($f['kw'], '%_\\') . '%';
-        $w[] = '(company LIKE ? OR name LIKE ? OR phone LIKE ? OR email LIKE ? OR ip LIKE ? OR last_ip LIKE ? OR submission_id LIKE ?)';
-        for ($i = 0; $i < 7; $i++) {
+        $w[] = '(company LIKE ? OR name LIKE ? OR phone LIKE ? OR email LIKE ? OR submission_id LIKE ?)';
+        for ($i = 0; $i < 5; $i++) {
             $p[] = $like;
         }
     }
