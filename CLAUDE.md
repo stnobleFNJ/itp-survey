@@ -25,6 +25,7 @@
   - `itp_survey_response` (응답, status: progress / out / complete), `itp_admin` (관리자)
 - 사무실 IP 에서는 `fnjdev.cafe24.com` 으로 원격 접속 가능 (로컬 시험도 실서버 DB 를 씀).
 - 2026-12-09 `data/통계샘플데이터_일반재직자_최종2_20261209.xlsx` 76건(임의 생성 포함 통계 시험 데이터, 일반 재직자·제출 완료)을 `itp_`·`itpstg_` 둘 다 id 338~413 으로 넣음. submission_id 는 엑셀의 UUID(`test-` 아님) → 지울 때는 이 id 범위/UUID 로.
+  - 2026-12-10 이 중 18건의 E2(건의사항)를 요청 문구대로 DB 에서 직접 수정(`itp_`·`itpstg_` 둘 다): 14건 문구 변경(#341 347 348 364 367 369 370 385 386 393 405 411 412 413), 4건 E2 삭제(#358 361 389 401, `answered_count` 1 감소). 코드 변경 없음.
 - **실제 응답이 들어와 있음.** 시험 데이터는 `submission_id` 를 `test-` 로 시작하게 넣고, 지울 때도 `LIKE 'test-%'` 로만 지울 것. TRUNCATE 금지.
 
 ## 설문
